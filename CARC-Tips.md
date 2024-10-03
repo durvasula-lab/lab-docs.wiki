@@ -32,4 +32,34 @@ You should use the scratch space to save temporary files (e.g. intermediate outp
 
 You have 10TB of storage space and files are deleted after 30 days.
 
+# Array jobs
+
+You will often have to run multiple jobs with different parameter combinations (for example over a set of chromosomes or simulation replicates). A good way to do this is with array jobs in Slurm. In the Slurm header, you can set `#SBATCH --array=1-22`, which will start 22 jobs when you submit the job script. Each job will have access to a variable called `$SLURM_ARRAY_TASK_ID`, which is set to the job array number (i.e. the third job will have that variable equal 3). This is useful for e.g. chromosome numbers.
+
+You can extend this to many parameters with the following workflow. First, you will create a separate script that creates a parameter file:
+
+`make_combinations.sh`:
+```
+param1=(1 2 3)
+param2=(a b c)
+for p1 in "${param1[@]}"; do
+    for p2 in "${param2[@]}"; do
+        echo $p1 $p2 >> parameters/params.txt
+    done
+done
+```
+
+Find out the number of array jobs with `wc -l parameters/params.txt`
+
+Then in your job script that you submit to Slurm, you can get the parameters back using the following
+
+```
+PARAM_FILE=./parameters/params.txt
+I_LINE=$SLURM_ARRAY_TASK_ID
+params=$(head -n $I_LINE  $PARAM_FILE | tail -n 1)
+p1=`echo $params | cut -f 1 -d ' '`
+p2=`echo $params | cut -f 2 -d ' '`
+```
+
+Now, you can use the shell variables `$p1` and `$p2` to access the parameters.
 
