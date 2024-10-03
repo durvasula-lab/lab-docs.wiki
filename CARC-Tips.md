@@ -10,9 +10,15 @@ Don't run anything computationally intensive on the login node. Instead, request
 
 `salloc -p main --time=02:00:00 --ntasks=8 --mem=16G`
 
-You can add an alias in your `~.bashrc` to make this easier:
+You can add an alias in your `~/.bashrc` to make this easier:
 
 `alias int='salloc -p main --time=02:00:00 --ntasks=1 --mem=16G'`
+
+# Log in faster
+
+If you add `alias carc='ssh [YOUR USERNAME]@discovery.usc.edu'` to your local computer `~/.bashrc` or `~/.zshrc`, you can login just by typing `carc`. You can make this even faster by creating an SSH key. See here: https://hpc-discourse.usc.edu/t/how-to-set-up-ssh-keys-for-faster-login-w-o-password/128
+
+Note that you need to connect to the VPN if you are off campus.
 
 # Check on running jobs
 
@@ -62,4 +68,3 @@ p2=`echo $params | cut -f 2 -d ' '`
 ```
 
 Now, you can use the shell variables `$p1` and `$p2` to access the parameters.
-
