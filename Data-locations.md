@@ -6,5 +6,14 @@ _Durvasula Lab data is stored on CARC's "discovery" cluster. Please see below fo
 ***
 
 ## Directories:
-Main lab directory: `/project/durvasul_1174/`
-Data: `/project/durvasul_1174/DATA`
+**Main lab directory:** `/project/durvasul_1174/`
+
+This is the root directory. All project directories, data, and lab member directories are here.
+
+
+
+**Data:** `/project/durvasul_1174/DATA`
+
+Datasets stored here. 
+
+
