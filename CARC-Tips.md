@@ -21,4 +21,15 @@ You can create the following aliases in your ~/.bashrc to make it easier to chec
 `alias myjobs='squeue -u [YOUR USERNAME]'`
 
 This version runs it every two seconds using the `watch` command
+
 `alias myjobsw='watch squeue -u [YOUR USERNAME]'`
+
+# Saving temporary files
+
+You should use the scratch space to save temporary files (e.g. intermediate output from a job or log files). There is a Scratch is located at:
+
+`/scratch1/[YOUR USERNAME]`
+
+You have 10TB of storage space and files are deleted after 30 days.
+
+
