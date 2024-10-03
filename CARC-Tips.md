@@ -26,7 +26,7 @@ This version runs it every two seconds using the `watch` command
 
 # Saving temporary files
 
-You should use the scratch space to save temporary files (e.g. intermediate output from a job or log files). There is a Scratch is located at:
+You should use the scratch space to save temporary files (e.g. intermediate output from a job or log files). Scratch is located at:
 
 `/scratch1/[YOUR USERNAME]`
 
