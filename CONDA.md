@@ -18,7 +18,7 @@ module load conda
 source ~/.bashrc #do not run 'conda init' if you get that error, use this to call the source
 conda activate $ENV #make sure you built this environment within an interactive session or else it will glitch
 
-# Check if Conda environment was activated successfully (this will print to your .err file
+# Check if Conda environment was activated successfully (this will print to your .err file)
 if [ $? -eq 0 ]; then
     echo "Conda environment '$ENV' activated successfully." >> $JOB.err
 else
