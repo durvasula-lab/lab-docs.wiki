@@ -14,6 +14,8 @@ You can add an alias in your `~/.bashrc` to make this easier:
 
 `alias int='salloc -p main --time=02:00:00 --ntasks=1 --mem=16G'`
 
+Then, just type `int` when you're logged in to request an interactive node. 
+
 # Log in faster
 
 If you add `alias carc='ssh [YOUR USERNAME]@discovery.usc.edu'` to your local computer `~/.bashrc` or `~/.zshrc`, you can login just by typing `carc`. You can make this even faster by creating an SSH key. See here: https://hpc-discourse.usc.edu/t/how-to-set-up-ssh-keys-for-faster-login-w-o-password/128
