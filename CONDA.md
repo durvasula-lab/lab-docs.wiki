@@ -1,7 +1,7 @@
 # Conda on CARC
 
 ### Instructions for how to download Conda
-See `https://www.carc.usc.edu/user-guides/hpc-systems/software/conda`
+See [the USC CARC website](https://www.carc.usc.edu/user-guides/hpc-systems/software/conda)
 
 ### Calling a Conda environment in a Slurm script
 
