@@ -8,7 +8,7 @@ For other versions of R, use `module spider r`
 
 Don't run anything computationally intensive on the login node. Instead, request an interactive job:
 
-`salloc -p main --time=02:00:00 --ntasks=8 --mem=16G`
+`salloc -p main --time=02:00:00 --ntasks=1 --mem=16G`
 
 You can add an alias in your `~/.bashrc` to make this easier:
 
