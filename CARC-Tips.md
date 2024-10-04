@@ -70,3 +70,13 @@ p2=`echo $params | cut -f 2 -d ' '`
 ```
 
 Now, you can use the shell variables `$p1` and `$p2` to access the parameters.
+
+
+# Troubleshooting Slurm
+
+**Example:** Your jobs are not finishing before they time out, but you know they should be completing within the alotted time.
+
+**Possible solution:** Some nodes have faster/better CPU models than others. If you are running a single-core job, you can request the better AMD EPYC nodes:
+```
+#SBATCH --constraint="epyc-7542|epyc-7513"
+```
