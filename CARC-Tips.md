@@ -80,3 +80,40 @@ Now, you can use the shell variables `$p1` and `$p2` to access the parameters.
 ```
 #SBATCH --constraint="epyc-7542|epyc-7513"
 ```
+
+# Installing smartpca/eigensoft
+
+eigensoft relies on openblas and gsl. On CARC, these are loaded by the module system. You can find where these are loaded using the `module avail` command. 
+
+You'll see a line that looks like this:
+
+```
+---------- /spack/2206/apps/lmod/linux-centos7-x86_64/gcc/11.3.0 -------
+```
+If you go to that path, you'll see a lot of folders with .lua files. E.g. `/spack/2206/apps/lmod/linux-centos7-x86_64/gcc/11.3.0/openblas/0.3.20.lua`
+
+which contains the following at the end:
+
+```
+prepend_path("LD_LIBRARY_PATH", "/spack/2206/apps/linux-centos7-x86_64_v3/gcc-11.3.0/openblas-0.3.20-n62j5my/lib", ":")
+```
+So now we know where `lib` is located. `include` is usually located in the same spot. We can do the same thing with the `gsl` library. Using both paths, we can modify the `make` command:
+ 
+```
+make CFLAGS="-I/spack/2206/apps/linux-centos7-x86_64_v3/gcc-11.3.0/openblas-0.3.20-n62j5my/include -I/spack/2206/apps/linux-centos7-x86_64_v3/gcc-11.3.0/gsl-2.7.1-6coja2h/include" LDFLAGS="-L/spack/2206/apps/linux-centos7-x86_64_v3/gcc-11.3.0/openblas-0.3.20-n62j5my/lib -L/spack/2206/apps/linux-centos7-x86_64_v3/gcc-11.3.0/gsl-2.7.1-6coja2h/lib -lm" 
+```
+
+Note that I had to include `-lm` in there too.
+
+
+Putting it all together:
+
+```
+wget https://github.com/DReichLab/EIG/archive/refs/tags/v8.0.0.tar.gz
+tar -xvzf v8.0.0.tar.gz
+cd EIG-8.0.0/src/
+module load gcc/11.3.0 openblas/0.3.20 gsl/2.7.1
+make CFLAGS="-I/spack/2206/apps/linux-centos7-x86_64_v3/gcc-11.3.0/openblas-0.3.20-n62j5my/include -I/spack/2206/apps/linux-centos7-x86_64_v3/gcc-11.3.0/gsl-2.7.1-6coja2h/include" LDFLAGS="-L/spack/2206/apps/linux-centos7-x86_64_v3/gcc-11.3.0/openblas-0.3.20-n62j5my/lib -L/spack/2206/apps/linux-centos7-x86_64_v3/gcc-11.3.0/gsl-2.7.1-6coja2h/lib -lm" 
+make install
+```
+the binary files are located in `bin`.
