@@ -71,6 +71,28 @@ p2=`echo $params | cut -f 2 -d ' '`
 
 Now, you can use the shell variables `$p1` and `$p2` to access the parameters.
 
+If you'd like to modify `make_combinations.sh` to only create unique combinations (e.g., the upper triangle in a square matrix), use this instead:
+
+`unique_pairs.sh`:
+```
+#!/bin/bash
+
+param1=($(cat files1.txt))  # Read file names into an array
+param2=("${param1[@]}")    # Use the same array for param2
+
+# Create the output directory if it doesn't exist
+mkdir -p parameters
+
+# Nested loop to iterate through the upper triangle of the matrix
+for ((i = 0; i < ${#param1[@]}; i++)); do
+    for ((j = i; j < ${#param2[@]}; j++)); do
+        # Print only pairs where the indices are different
+        if [ "$i" -ne "$j" ]; then
+            echo "${param1[i]} ${param2[j]}" >> parameters/params.txt
+        fi
+    done
+done
+```
 
 # Troubleshooting Slurm
 
