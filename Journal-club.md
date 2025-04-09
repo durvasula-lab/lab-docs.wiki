@@ -1,3 +1,7 @@
+- April 9, 2025 Li et al 2025 Nature Genetics https://www.nature.com/articles/s41588-025-02123-3
+- March 12, 2025 Visscher et al 2025 Nature https://www.nature.com/articles/s41586-024-08300-4
+- March 5, 2025 Speidel et al 2025 Nature https://www.nature.com/articles/s41586-024-08275-2
+- February 19, 2025 Ostridge et al 2025 Science https://www.science.org/doi/abs/10.1126/science.adn7954
 - October 31, 2024 Bu et al 2021 Nucleic Acids Research https://academic.oup.com/nar/article/49/W1/W317/6292104
 - October 7, 2024 Tan et al 2024 medRxiv https://www.medrxiv.org/content/10.1101/2024.10.01.24314703v1
 - September 26, 2024 Boyle et al 2017 https://pubmed.ncbi.nlm.nih.gov/28622505/
