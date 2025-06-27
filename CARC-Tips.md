@@ -22,6 +22,13 @@ If you add `alias carc='ssh [YOUR USERNAME]@discovery.usc.edu'` to your local co
 
 Note that you need to connect to the VPN if you are off campus.
 
+If you are having trouble connecting to CARC via the terminal, but can access CARC OnDemand (the online version), it may be due to the a Mac issue in which there is a delay between the time you connect to VPN and when the DNS cache refreshes. You can manually force a cache refresh like so:
+```
+sudo dscacheutil -flushcache
+sudo killall -HUP mDNSResponder
+```
+Though it may be easier to just add the IP address to your /etc/hosts file (email CARC to get the IP address).
+
 # Check on running jobs
 
 You can create the following aliases in your ~/.bashrc to make it easier to check on jobs:
