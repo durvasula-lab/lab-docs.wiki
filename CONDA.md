@@ -27,4 +27,10 @@ else
 fi
 
 #proceed with your code
+```
 
+Sometimes, despite your best efforts, your Conda environment will fail to activate correctly. You may be able to recover the utility of your Conda environment by running your script/code/commands without actually needing to open the environment within your Slurm script:
+```
+conda run -n $ENV python "$YOUR_SCRIPT" \
+--arguments <for your script>
+```
